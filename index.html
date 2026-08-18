@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <meta name="theme-color" content="#07070a" />
+  <title>Blink</title>
+  <link rel="stylesheet" href="css/style.css?v=1" />
+</head>
+<body>
+  <div id="app" data-screen="menu">
+
+    <button class="mute" id="muteBtn" aria-label="Toggle sound">🔊</button>
+
+
+    <!-- ===== MENU ===== -->
+    <section class="screen" data-name="menu">
+      <div class="menu-inner">
+        <h1 class="logo">BLINK</h1>
+        <p class="tag">memorize · rebuild · beat the board</p>
+
+        <p class="section">Choose your start</p>
+        <div class="levels" id="levels">
+          <button class="lvl teal"   data-level="easy">
+            <b>Easy</b><span class="g">5×5</span><span class="taunt">Warm-up. Don't embarrass yourself.</span>
+          </button>
+          <button class="lvl green"  data-level="medium">
+            <b>Medium</b><span class="g">6×6</span><span class="taunt">Cute. Now keep up.</span>
+          </button>
+          <button class="lvl red"    data-level="hard">
+            <b>Hard</b><span class="g">7×7</span><span class="taunt">This is where they quit.</span>
+          </button>
+          <button class="lvl purple" data-level="hawkeye">
+            <b>Hawkeye</b><span class="g">9×9</span><span class="taunt">Blink and you're finished.</span>
+          </button>
+        </div>
+
+        <div class="menu-cta">
+          <button class="btn" id="playBtn">Play</button>
+          <button class="btn ghost wide" id="boardBtn">Check leaderboard</button>
+        </div>
+        <button class="howto-link" id="howtoBtn">How to play</button>
+      </div>
+    </section>
+
+    <!-- ===== PLAYING ===== -->
+    <section class="screen" data-name="play">
+      <div class="topbar">
+        <span class="badge" id="levelBadge">EASY</span>
+        <div class="score">
+          <b><span class="star">★</span> <span id="score">0</span></b>
+          <div class="combo" id="combo">&nbsp;</div>
+        </div>
+        <div class="topright">
+          <div class="hearts" id="hearts"></div>
+          <button class="giveup" id="quitBtn">Give up</button>
+        </div>
+      </div>
+
+      <div class="timerwrap">
+        <div class="timer"><i id="timerFill"></i></div>
+        <div class="phase" id="phase">Ready</div>
+      </div>
+
+      <div class="counter"><span class="n" id="counter">0</span><small>tiles left</small></div>
+
+      <div class="boardwrap">
+        <div class="board" id="board"></div>
+        <div class="flash" id="flash"></div>
+      </div>
+    </section>
+
+    <!-- ===== GAME OVER ===== -->
+    <section class="screen" data-name="gameover">
+      <div class="center">
+        <div class="big">Game over</div>
+        <div class="huge" id="goScore">0</div>
+        <div class="muted">points</div>
+        <div class="stats">
+          <div><small>Patterns</small><b id="goPatterns">0</b></div>
+          <div><small>Best level</small><b id="goLevel">Easy</b></div>
+          <div><small>Best combo</small><b id="goCombo">×1.0</b></div>
+        </div>
+        <div class="stack">
+          <input class="input" id="nameInput" maxlength="14" placeholder="Enter your name" />
+          <button class="btn" id="saveBtn">Save score</button>
+          <button class="btn ghost wide" id="againBtn">Play again</button>
+          <button class="btn ghost wide" id="goShareBtn">Share score</button>
+          <button class="btn ghost wide" id="goBoardBtn">Leaderboard</button>
+        </div>
+        <button class="howto-link" id="goMenuBtn">Back to menu</button>
+      </div>
+    </section>
+
+    <!-- ===== LEADERBOARD ===== -->
+    <section class="screen" data-name="leaderboard">
+      <div class="lb-inner">
+        <div class="big">Leaderboard</div>
+        <ol class="lb-list" id="lbList"></ol>
+        <div class="stack">
+          <button class="btn wide" id="lbMenuBtn">Back to menu</button>
+          <button class="btn ghost wide" id="lbClearBtn">Clear leaderboard</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== LEVEL-UP (spice it up) ===== -->
+    <section class="screen" data-name="levelup">
+      <div class="center">
+        <div class="big">Too easy for you?</div>
+        <div class="muted" id="luDesc">You cleared 10 patterns on Easy.</div>
+        <div class="muted">Move up — each pattern is worth far more.</div>
+        <div class="stack" style="margin-top:26px">
+          <button class="btn" id="luUp">Move up ↑</button>
+          <button class="btn ghost wide" id="luStay">Keep playing</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== HOW TO PLAY ===== -->
+    <section class="screen" data-name="howto">
+      <div class="howto-inner">
+        <div class="big" style="text-align:center;margin-top:3vh">How to play</div>
+        <ol class="howto-list">
+          <li><b>Watch.</b> A pattern flashes — memorize it.</li>
+          <li><b>Rebuild.</b> It vanishes; tap the tiles to recreate it.</li>
+          <li><b>Counter.</b> It shows how many tiles are in the pattern.</li>
+          <li><b>Be quick.</b> Finish before time runs out — faster means more points.</li>
+          <li><b>Lives.</b> You get 3. A wrong pattern or a timeout costs one.</li>
+          <li><b>Climb.</b> Every 10 solves you can move up — harder levels score far more.</li>
+        </ol>
+        <button class="btn wide" id="howtoBack">Got it</button>
+      </div>
+    </section>
+
+    <!-- ===== SHARE SCORE ===== -->
+    <section class="screen" data-name="share">
+      <div class="center">
+        <div class="big">Share your run</div>
+        <img class="share-img" id="shareImg" alt="Your Blink result card" />
+        <div class="stack">
+          <button class="btn" id="shareNativeBtn">Share</button>
+          <button class="btn ghost wide" id="downloadBtn">Download image</button>
+          <button class="btn ghost wide" id="shareBackBtn">Back</button>
+        </div>
+        <div class="muted" id="shareMsg" style="min-height:18px;margin-top:8px"></div>
+      </div>
+    </section>
+
+  </div>
+
+  <script src="js/levels.js?v=1"></script>
+  <script src="js/generator.js?v=1"></script>
+  <script src="js/scoring.js?v=1"></script>
+  <script src="js/storage.js?v=1"></script>
+  <script src="js/sound.js?v=1"></script>
+  <script src="js/game.js?v=2"></script>
+  <script src="js/main.js?v=1"></script>
+</body>
+</html>
