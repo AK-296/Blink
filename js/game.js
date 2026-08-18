@@ -97,8 +97,32 @@
   function tileAt(cell) {
     return el.board.children[cellIdx(cell, S.pattern.grid)];
   }
+  // size the board to fill the available screen (bigger tiles for smaller grids)
+  // size the board to fill the available screen on any device:
+  // fewer-tile grids get bigger tiles, capped so desktop never gets huge blocks,
+  // and tiles always stay inside the board (no overflow) down to small phones.
+  function sizeBoard(n) {
+    const vw = window.innerWidth, vh = window.innerHeight;
+    const small = vw < 520;
+    let gap = small ? 6 : 8;
+    let pad = small ? 12 : 14;
+    // usable width = viewport minus #app side padding (32) + safety
+    const availW = Math.min(vw - 36, 600);
+    const availH = vh - (small ? 280 : 300); // reserve room for the HUD
+    const target = Math.max(240, Math.min(availW, availH, 600));
+    const calc = () => Math.floor((target - pad * 2 - gap * (n - 1)) / n);
+    let tile = Math.min(calc(), 74); // ceiling so blocks aren't huge on desktop
+    if (tile < 30) { gap = 4; pad = 8; tile = Math.min(calc(), 74); } // tight screens
+    tile = Math.max(tile, 22); // absolute floor
+    const s = el.board.style;
+    s.setProperty("--tile-size", tile + "px");
+    s.setProperty("--board-gap", gap + "px");
+    s.setProperty("--board-pad", pad + "px");
+  }
+
   function buildBoard(n) {
     el.board.style.setProperty("--grid", n);
+    sizeBoard(n);
     el.board.innerHTML = "";
     for (let i = 0; i < n * n; i++) {
       const t = document.createElement("div");
@@ -545,6 +569,9 @@
       }
     })();
     if (!canShareImg) el.shareNativeBtn.style.display = "none";
+
+    // re-fit the board when the screen resizes / rotates
+    window.addEventListener("resize", () => { if (S.pattern) sizeBoard(S.pattern.grid); });
 
     show("menu");
   }
